@@ -282,3 +282,17 @@ def test_ai_safety_net_only_gentle(monkeypatch):
     assert chat("I want to end my life", session="sess-ai-net-2") == {"crisis": True}
     e = evaluate()  # the tuned rule sets stay clean
     assert not e["missed"] and not e["red_false"]
+
+
+def test_seed_demo_account(monkeypatch):
+    import sys
+    from scripts import seed_demo
+    monkeypatch.setattr(sys, "argv", ["seed_demo", "--email", "seed@example.test", "--password", "demo-pass-123"])
+    seed_demo.main()
+    seed_demo.main()  # running again replaces, never duplicates
+    tok = c.post("/api/auth/login", json={"email": "seed@example.test", "password": "demo-pass-123"}).json()["token"]
+    h = {"Authorization": "Bearer " + tok}
+    w = c.get("/api/workload", headers=h).json()
+    assert w["teaching"] == 35 and w["heaviest"] == "Thu" and w["no_break"] == ["Thu"]
+    assert c.get("/api/moods/week", headers=h).json()["sample"] is False
+    assert len(c.get("/api/sessions", headers=h).json()) <= 2

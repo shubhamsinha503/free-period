@@ -122,4 +122,5 @@ app/static/        index.html, app.css, app.js, service worker, manifest, icon
 tests/test_app.py     20 automated tests
 tests/safety_eval.py  crisis-detection evaluation (tuning and final unseen sets)
 tests/risk_probe.py   measures the AI safety check on the unseen set
+scripts/seed_demo.py  fills ONE demo account with a few weeks of history for recordings (never a real teacher)
 ```
