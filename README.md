@@ -10,6 +10,12 @@ docker compose up --build
 
 Then open **http://localhost:8000** in Chrome or Edge, and allow microphone access. No API key is needed.
 
+## Live demo
+
+**https://free-period-rose.vercel.app** (deployed on Vercel, redeployed on every push to `main`)
+
+The live demo runs without an AI key, so replies come from the built-in guide and only the word-rule safety layer is active (see Measured results). Vercel functions keep the database in temporary storage, so accounts and journals can reset when the server restarts. For the full experience, with local AI and saved data, run the Docker command above. Voice input needs Chrome or Edge.
+
 ## What works today
 
 | Feature | With no key (default) | With an AI (Claude, OpenAI or free local Ollama) |
