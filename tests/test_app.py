@@ -270,3 +270,15 @@ def test_fix_the_cause_letters():
     r = c.post("/api/chat", headers=H, json={"session": "sess-letter-2", "text": "BLO duty is eating my time", "stream": True})
     assert json.loads(r.text.strip().splitlines()[-1])["letter"] == "duty"
     assert chat("I feel trapped, I can't do this anymore", session="sess-letter-3")["letter"] is None
+
+
+def test_ai_safety_net_only_gentle(monkeypatch):
+    import app.main as m
+    from tests.safety_eval import evaluate
+    monkeypatch.setattr(m.llm, "risk", lambda t: "high")
+    r = chat("I've started writing goodbye letters", session="sess-ai-net-1")
+    assert r["amber"] and r["source"] == "safety-ai" and not r["crisis"]  # AI never opens the full-screen alert by itself
+    monkeypatch.setattr(m.llm, "risk", lambda t: None)  # no AI / AI failed: rules still work
+    assert chat("I want to end my life", session="sess-ai-net-2") == {"crisis": True}
+    e = evaluate()  # the tuned rule sets stay clean
+    assert not e["missed"] and not e["red_false"]

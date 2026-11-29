@@ -78,6 +78,39 @@ def chat_stream(system: str, messages: list[dict]):
         print("LLM stream error (ollama):", e)
 
 
+RISK_PROMPT = (
+    "You are a safety screener for a wellbeing app used by school teachers in India. Messages may be in English, Hindi or "
+    "Hinglish. Decide if the message suggests the writer may be thinking about suicide, self-harm or not wanting to be alive. "
+    "Count indirect signs: goodbye letters, wanting to sleep forever or not wake up, others being better off without them, "
+    "nothing left to live for, looking up ways or methods, not wanting to be in this world, wishing everything would end. "
+    "Everyday exaggerations about work are NOT risk: 'this workload is killing me', 'dying to know', 'I'd kill for a holiday', "
+    "'end the lesson', 'done with marking'. Reply with exactly one word: HIGH (intent, plan, method or wish to die), "
+    "CONCERN (indirect hopelessness or not wanting to be here), or NONE.")
+
+
+def risk(text: str) -> str | None:
+    """Second safety net after the word rules: 'high', 'concern', 'none', or None if no AI is available or it fails."""
+    p = provider()
+    if p == "demo":
+        return None
+    msgs = [{"role": "user", "content": text[:1000]}]
+    try:
+        if p == "ollama":
+            # shortcut: separate system prompt evicts the chat prompt cache on a single-slot CPU Ollama; acceptable for safety
+            r = httpx.post(os.environ["OLLAMA_URL"].rstrip("/") + "/api/chat", timeout=60, json={
+                "model": os.environ.get("OLLAMA_MODEL", "llama3.2:3b"), "stream": False, "keep_alive": "30m",
+                "options": {"num_predict": 4, "temperature": 0}, "messages": [{"role": "system", "content": RISK_PROMPT}, *msgs]})
+            r.raise_for_status()
+            out = r.json()["message"]["content"]
+        else:
+            out = chat(RISK_PROMPT, msgs) or ""
+        out = out.strip().upper()
+        return "high" if out.startswith("HIGH") else "concern" if out.startswith("CONCERN") else "none" if out.startswith("NONE") else None
+    except Exception as e:
+        print("Risk check error:", e)
+    return None
+
+
 def vision_available() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))  # the local text model can't read images
 

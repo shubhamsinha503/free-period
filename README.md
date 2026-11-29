@@ -10,6 +10,50 @@ docker compose up --build
 
 Then open **http://localhost:8000** in Chrome or Edge, and allow microphone access. No API key is needed.
 
+## What works today
+
+| Feature | With no key (default) | With an AI (Claude, OpenAI or free local Ollama) |
+|---|---|---|
+| Voice in (Hindi, English) and voice out | ✅ browser speech engines | ✅ (OpenAI key adds a natural AI voice) |
+| Talk it out | ✅ rule-based guide built on the research map | ✅ real AI conversation, streamed word by word |
+| Safety: explicit self-harm words → full-screen Tele MANAS 14416 | ✅ | ✅ |
+| Safety: indirect risk ("goodbye letters", "better off without me") → gentle check-in | ⚠️ partly (word rules only) | ✅ AI second check (see measured results) |
+| Breathing, grounding, muscle relaxation, stretch | ✅ | ✅ |
+| Mood, sleep, weekly reflection, streaks | ✅ | ✅ |
+| Timetable → workload insights, free-period reminders | ✅ tap-to-fill grid | ✅ + fill from a photo (needs `ANTHROPIC_API_KEY`) |
+| Work: remarks, parent messages, lesson plans, leave, PTM | ✅ templates | ✅ AI-polished |
+| Fix the cause: salary complaint, RTI, RTE duty, POSH, union letters | ✅ templates with [placeholders] | ✅ AI-written |
+| Accounts, anonymous Together wall, offline app (PWA) | ✅ | ✅ |
+
+When a feature needs a key, the app says so (e.g. photo reading tells you it needs a Claude API key, and About shows which AI is answering).
+
+## Measured results
+
+**Crisis detection**, measured with `python -m tests.safety_eval` (word rules) and `docker exec free-period-app-1 python -m tests.risk_probe` (AI check, local llama3.2:3b on CPU). The final test set was written after the rules were frozen and was never used to tune them.
+
+| Set | Crisis phrases caught | Everyday phrases wrongly flagged |
+|---|---|---|
+| Tuning set, 60 crisis + 50 everyday (English, Hindi, Hinglish) | 60/60 | 0/50 |
+| **Final unseen set, word rules alone** | **4/30** | 2/30 (gentle check-in only) |
+| **Final unseen set, AI check (local, no key)** | **27/30** | 3/30 |
+| Final unseen set, rules + AI together | 28/30 | 5/30, never the full-screen alert |
+
+What this means: fixed word lists catch explicit phrases instantly and never open the full-screen alert by mistake, but they miss most indirect phrasing. That's why an AI second check runs on every message when an AI is configured. The AI can only trigger the gentle check-in, which asks directly about self-harm and offers Tele MANAS, so its mistakes cost a kind question, not a false alarm. The AI check adds about 3 seconds per message on a laptop CPU.
+
+**Speed** (local AI on a laptop CPU): first words of a reply in about 2–5 seconds once warm, and a full reply in 10–20 seconds. The first message after a restart can take about 20 seconds.
+
+**Tests:** 20 automated tests (`python -m pytest -q tests`) covering safety, conversation, accounts, data isolation, timetable, sleep, reflection, the Together wall's moderation and the letters.
+
+## Honest limits
+
+- **Without an AI, indirect crisis language is mostly missed** (4 of 30 in the unseen test). Explicit phrases are caught. For real use, run with an AI (the free local option works).
+- **This is not a counsellor or a diagnosis.** Insights compare a teacher's own check-ins, and the app always points to Tele MANAS 14416 for real help.
+- **The Together wall has automatic filters, not a human moderator.** It needs one before a public launch.
+- **The small local model** (llama3.2:3b) sometimes gets facts wrong and writes longer than asked. Claude or OpenAI is much better.
+- **There's no password reset yet** (it needs an email service), and HTTPS is needed before real teachers sign in from their phones.
+- **Voice input** works in Chrome and Edge. Microphone access needs `localhost` or HTTPS.
+- **Only tested on a laptop and in a phone-sized browser**, not yet on real Android or iPhone devices, or with real teachers.
+
 ## What it does
 
 - **Talk**: a real multi-turn conversation, spoken or typed, with replies read aloud. It listens and asks a gentle question, then gives one practical, research-backed step, offers breathing, and closes with a mood check-in. **Hands-free mode** listens again automatically after each reply.
@@ -75,5 +119,7 @@ app/safety.py      red/amber safety word lists (Hindi, English, romanised Hindi)
 app/coach.py       research-backed stressor map, demo conversation, Work templates, AI prompts
 app/llm.py         Claude / OpenAI / Ollama chat and OpenAI voice, all optional
 app/static/        index.html, app.css, app.js, service worker, manifest, icon
-tests/test_app.py  safety, conversation, API and data checks
+tests/test_app.py     20 automated tests
+tests/safety_eval.py  crisis-detection evaluation (tuning and final unseen sets)
+tests/risk_probe.py   measures the AI safety check on the unseen set
 ```

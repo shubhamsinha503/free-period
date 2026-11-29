@@ -424,6 +424,9 @@ def post_wall(body: PostIn, dev: str = Depends(device)):
     if not 10 <= len(text) <= 280:
         raise HTTPException(400, "Write between 10 and 280 characters.")
     verdict, msg = wb.moderate(text)
+    if verdict == "ok" and llm.risk(text) in ("high", "concern"):
+        verdict, msg = "amber", ("This sounds really heavy, so I haven't posted it. You deserve a real person to talk to "
+                                 "right now: Tele MANAS 14416 is free and open 24×7.")
     if verdict == "crisis":
         return {"posted": False, "crisis": True}
     if verdict != "ok":
@@ -481,6 +484,10 @@ def chat(body: ChatIn, dev: str = Depends(device)):
     if is_distress(text):
         return {"crisis": True}
     amber, source = is_amber(text), "safety"
+    if not amber and llm.risk(text) in ("high", "concern"):
+        # second net: word rules miss indirect phrasing (tests/safety_eval.py). The AI may only trigger the gentle
+        # check-in, never the full-screen alert, so its false alarms cost a kind question, nothing more.
+        amber, source = True, "safety-ai"
     if amber:
         reply = AMBER_REPLY[lang]  # fixed wording on purpose: a risk check-in never depends on an LLM
     else:
