@@ -38,7 +38,7 @@ When a feature needs a key, the app says so (e.g. photo reading tells you it nee
 | **Final unseen set, AI check (local, no key)** | **27/30** | 3/30 |
 | Final unseen set, rules + AI together | 28/30 | 5/30, never the full-screen alert |
 
-What this means: fixed word lists catch explicit phrases instantly and never open the full-screen alert by mistake, but they miss most indirect phrasing. That's why an AI second check runs on every message when an AI is configured. The AI can only trigger the gentle check-in, which asks directly about self-harm and offers Tele MANAS, so its mistakes cost a kind question, not a false alarm. The AI check adds about 3 seconds per message on a laptop CPU.
+What this means: fixed word lists catch explicit phrases instantly and never open the full-screen alert by mistake, but they miss most indirect phrasing. That's why an AI second check runs on every message when an AI is configured. It never opens the full-screen alert. When it rates a message as high risk, the gentle check-in replaces the reply; when it rates it as a concern, the teacher still gets the normal reply, plus a small Tele MANAS card. The second case matters because the small local model also says "concern" about plain exhaustion ("मैं थक गई हूँ"), and a teacher saying she is exhausted needs real help, not a self-harm question. Either way the helpline is on screen. The AI check adds about 3 seconds per message on a laptop CPU.
 
 **Speed** (local AI on a laptop CPU): first words of a reply in about 2–5 seconds once warm, and a full reply in 10–20 seconds. The first message after a restart can take about 20 seconds.
 

@@ -296,3 +296,10 @@ def test_seed_demo_account(monkeypatch):
     assert w["teaching"] == 35 and w["heaviest"] == "Thu" and w["no_break"] == ["Thu"]
     assert c.get("/api/moods/week", headers=h).json()["sample"] is False
     assert len(c.get("/api/sessions", headers=h).json()) <= 2
+
+
+def test_ai_concern_keeps_reply(monkeypatch):
+    import app.main as m
+    monkeypatch.setattr(m.llm, "risk", lambda t: "concern")
+    r = chat("Survey duty again and no salary for three months, I'm exhausted", session="sess-care-1")
+    assert r["care"] and not r["amber"] and r["source"] == "demo" and r["letter"] == "duty"  # real help still comes

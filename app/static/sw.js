@@ -1,6 +1,6 @@
 // Network-first app shell with an offline fallback, so the app opens (and breathing + the helpline work) without signal.
-const CACHE = "free-period-v13";
-const SHELL = ["/", "/static/app.css?v=13", "/static/app.js?v=13", "/static/icon.svg", "/manifest.webmanifest"];
+const CACHE = "free-period-v14";
+const SHELL = ["/", "/static/app.css?v=14", "/static/app.js?v=14", "/static/icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

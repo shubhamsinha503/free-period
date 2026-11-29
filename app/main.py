@@ -483,11 +483,14 @@ def chat(body: ChatIn, dev: str = Depends(device)):
                   (dev, body.session, "user", text, now().isoformat()))
     if is_distress(text):
         return {"crisis": True}
-    amber, source = is_amber(text), "safety"
-    if not amber and llm.risk(text) in ("high", "concern"):
-        # second net: word rules miss indirect phrasing (tests/safety_eval.py). The AI may only trigger the gentle
-        # check-in, never the full-screen alert, so its false alarms cost a kind question, nothing more.
+    amber, source, care = is_amber(text), "safety", False
+    risk = None if amber else llm.risk(text)
+    # second net: word rules miss indirect phrasing (tests/safety_eval.py). The AI never opens the full-screen alert.
+    # "high" -> the gentle check-in replaces the reply; "concern" -> the normal reply plus a Tele MANAS card, because
+    # the small model also says "concern" for plain exhaustion ("मैं थक गई हूँ") and teachers still need the real help.
+    if risk == "high":
         amber, source = True, "safety-ai"
+    care = risk == "concern"
     if amber:
         reply = AMBER_REPLY[lang]  # fixed wording on purpose: a risk check-in never depends on an LLM
     else:
@@ -506,7 +509,7 @@ def chat(body: ChatIn, dev: str = Depends(device)):
                     reply, src = fallback(), "demo"
                 save(reply)
                 yield json.dumps({"done": True, "crisis": False, "amber": False, "reply": reply, "lang": lang, "source": src,
-                                  "letter": letter_for(text)}) + "\n"
+                                  "letter": letter_for(text), "care": care}) + "\n"
             def save(reply):
                 with db() as c:
                     c.execute("INSERT INTO messages (device, session, role, content, created) VALUES (?,?,?,?,?)",
@@ -519,7 +522,7 @@ def chat(body: ChatIn, dev: str = Depends(device)):
         c.execute("INSERT INTO messages (device, session, role, content, created) VALUES (?,?,?,?,?)",
                   (dev, body.session, "assistant", reply, now().isoformat()))
     return {"crisis": False, "amber": amber, "reply": reply, "lang": lang, "source": source,
-            "letter": None if amber else letter_for(text)}
+            "letter": None if amber else letter_for(text), "care": care}
 
 
 @app.get("/api/sessions")

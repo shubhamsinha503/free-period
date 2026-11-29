@@ -246,6 +246,15 @@ const LETTER_OFFER = {
   posh: ["You don't have to put up with this. I can help you draft a written complaint, to keep on record or send when you're ready.", null],
   union: ["You're not the only one. I can draft a letter asking your teachers' union to raise this together.", null],
 };
+// AI saw possible concern: keep the real reply, and put the helpline within reach without alarming anyone.
+function careCard() {
+  const c = Object.assign(document.createElement("div"), { className: "care" });
+  c.innerHTML = `<p>${S.lang === "hi" ? "अगर कभी सब बहुत भारी लगे, तो टेली मानस 14416 पर बात करें। मुफ़्त और 24×7।" : "If it ever feels like too much, Tele MANAS 14416 is free and open 24×7."}</p>
+    <div class="row"><a class="chip" href="tel:14416"><svg class="i"><use href="#i-phone"/></svg>14416</a>
+    <button class="chip" data-crisis>${S.lang === "hi" ? "मुझे खुद को नुकसान पहुँचाने के विचार आ रहे हैं" : "I'm having thoughts of hurting myself"}</button></div>`;
+  c.querySelector("[data-crisis]").onclick = showCrisis;
+  $("#msgs").append(c);
+}
 function letterCard(kind) {
   const [text, also] = LETTER_OFFER[kind], c = Object.assign(document.createElement("div"), { className: "offer" });
   c.innerHTML = `<svg class="i"><use href="#i-pen"/></svg><p>${text}</p>
@@ -311,6 +320,7 @@ async function sendTalk(text) {
     replay.onclick = () => speak(d.reply, d.lang);
     el.append(replay);
     if (d.amber) amberCard();
+    if (d.care) careCard();
     if (d.letter && !offered.has(d.letter)) { offered.add(d.letter); letterCard(d.letter); }
     el.scrollIntoView({ behavior: "smooth", block: "end" });
     if (!streamed || !live) speak(d.reply, d.lang, afterSpeech);
