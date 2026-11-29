@@ -42,7 +42,7 @@ What this means: fixed word lists catch explicit phrases instantly and never ope
 
 **Speed** (local AI on a laptop CPU): first words of a reply in about 2–5 seconds once warm, and a full reply in 10–20 seconds. The first message after a restart can take about 20 seconds.
 
-**Tests:** 20 automated tests (`python -m pytest -q tests`) covering safety, conversation, accounts, data isolation, timetable, sleep, reflection, the Together wall's moderation and the letters.
+**Tests:** 22 automated tests (`python -m pytest -q tests`) covering safety, conversation, accounts, data isolation, timetable, sleep, reflection, the Together wall's moderation and the letters.
 
 ## Honest limits
 
@@ -119,7 +119,7 @@ app/safety.py      red/amber safety word lists (Hindi, English, romanised Hindi)
 app/coach.py       research-backed stressor map, demo conversation, Work templates, AI prompts
 app/llm.py         Claude / OpenAI / Ollama chat and OpenAI voice, all optional
 app/static/        index.html, app.css, app.js, service worker, manifest, icon
-tests/test_app.py     20 automated tests
+tests/test_app.py     22 automated tests
 tests/safety_eval.py  crisis-detection evaluation (tuning and final unseen sets)
 tests/risk_probe.py   measures the AI safety check on the unseen set
 scripts/seed_demo.py  fills ONE demo account with a few weeks of history for recordings (never a real teacher)
