@@ -22,7 +22,8 @@ from .coach import WORK_KINDS, chat_system, demo_chat, demo_work, detect_lang, l
 from .safety import AMBER_REPLY, is_amber, is_distress
 
 IST = timezone(timedelta(hours=5, minutes=30))  # India has no DST, so a fixed offset is exact
-DB_PATH = os.environ.get("DB_PATH", "free_period.db")
+# Vercel functions can only write to /tmp, which is wiped when an instance goes cold: a demo, not a home for real data.
+DB_PATH = os.environ.get("DB_PATH") or ("/tmp/free_period.db" if os.environ.get("VERCEL") else "free_period.db")
 STATIC = Path(__file__).parent / "static"
 MOODS = {"calm": 5, "okay": 4, "tired": 3, "stressed": 2, "overwhelmed": 1}
 ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")

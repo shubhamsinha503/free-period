@@ -1,0 +1,9 @@
+.git
+.pytest_cache
+__pycache__
+*.db
+tests
+scripts
+Dockerfile
+docker-compose.yml
+.dockerignore
