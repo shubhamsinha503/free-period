@@ -102,7 +102,7 @@ OPENAI_API_KEY=sk-... docker compose up --build
 OLLAMA_URL=http://ollama:11434 docker compose --profile local-ai up --build
 ```
 
-On Windows PowerShell, set the variable first, e.g. `$env:ANTHROPIC_API_KEY="sk-ant-..."`, or put it in a `.env` file next to `docker-compose.yml`. Optional model overrides: `ANTHROPIC_MODEL`, `OPENAI_MODEL`, `OLLAMA_MODEL`, `OPENAI_TTS_VOICE`.
+On Windows PowerShell, set the variable first, e.g. `$env:ANTHROPIC_API_KEY="sk-ant-..."`, or copy `.env.example` to `.env` and fill in what you need (every setting is optional; the app starts without a `.env` file). Optional model overrides: `ANTHROPIC_MODEL`, `OPENAI_MODEL`, `OLLAMA_MODEL`, `OPENAI_TTS_VOICE`.
 
 ## Notes
 
