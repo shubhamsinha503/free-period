@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f6b">
+<meta name="description" content="A calm, voice-first companion and paperwork helper for Indian school teachers.">
+<title>Free Period</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
+<link rel="stylesheet" href="/static/app.css?v=13">
+<script>/* set theme before first paint to avoid a flash */
+  try { var t = (JSON.parse(localStorage.getItem("fp.settings")) || {}).theme || "auto";
+    document.documentElement.dataset.theme = t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) {}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.3 2.4 2 4 2s3-.7 4-2M9 9.5h.01M15 9.5h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M9 10.5c.5 2 2 3.5 4.5 4.5l1-1.2 2 .8"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 6-14 15-15-1 9-6 15-15 15z"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M5 13a7 7 0 0 0 14 0M8 11h8"/></symbol>
+  <symbol id="i-stretch" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5l-3 6M12 15l3 6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+</svg>
+
+<div class="offline" id="offline" hidden>You're offline. Breathing and the helpline still work.</div>
+
+<main class="app">
+  <!-- HOME -->
+  <section class="screen" data-screen="home">
+    <header class="top">
+      <div><h1 id="greet">Namaste</h1><p class="sub" id="greetSub">How are you feeling today?</p></div>
+      <div class="row nowrap">
+        <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
+        <button class="iconbtn" data-open="settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+      </div>
+    </header>
+
+    <div class="pills" role="tablist" aria-label="Mode">
+      <button role="tab" id="tabReset" data-mode="reset" aria-selected="true"><svg class="i"><use href="#i-leaf"/></svg><span class="bi" data-hi="रीसेट">Reset</span></button>
+      <button role="tab" id="tabWork" data-mode="work" aria-selected="false"><svg class="i"><use href="#i-pen"/></svg><span class="bi" data-hi="काम">Work</span></button>
+    </div>
+
+    <!-- Reset: talk it out -->
+    <div class="panel" id="panelReset" role="tabpanel" aria-labelledby="tabReset">
+      <div class="chips" id="talkChips">
+        <button class="chip" data-breathe="60"><svg class="i"><use href="#i-wind"/></svg><span class="bi" data-hi="1 मिनट सांस">Breathe 1 min</span></button>
+        <button class="chip" data-breathe="300"><span class="bi" data-hi="5 मिनट">5 min</span></button>
+        <button class="chip" data-guide="ground"><svg class="i"><use href="#i-anchor"/></svg><span class="bi" data-hi="5-4-3-2-1">Grounding</span></button>
+        <button class="chip" data-guide="relax"><svg class="i"><use href="#i-leaf"/></svg><span class="bi" data-hi="3 मिनट आराम">Relax 3 min</span></button>
+        <button class="chip" data-guide="stretch"><svg class="i"><use href="#i-stretch"/></svg><span class="bi" data-hi="1 मिनट स्ट्रेच">Stretch 1 min</span></button>
+        <button class="chip" id="handsFree" aria-pressed="false"><svg class="i"><use href="#i-mic"/></svg><span class="bi" data-hi="बिना हाथ लगाए">Hands-free</span></button>
+        <button class="chip" id="endChat"><svg class="i"><use href="#i-smile"/></svg><span class="bi" data-hi="मन का हाल">Check in</span></button>
+        <button class="chip" id="newChat"><svg class="i"><use href="#i-plus"/></svg><span class="bi" data-hi="नई बातचीत">New</span></button>
+      </div>
+      <div class="nudge" id="freeNow" hidden></div>
+      <div class="card sleepask" id="sleepHome" hidden><p><b>How did you sleep last night?</b></p><div class="sleepbtns" data-sleep-row></div></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+    </div>
+
+    <!-- Work: paperwork -->
+    <div class="panel" id="panelWork" role="tabpanel" aria-labelledby="tabWork" hidden>
+      <div class="kinds" id="kinds"></div>
+      <div class="card">
+        <p class="hint" id="kindHint"></p>
+        <textarea class="field" id="workText" placeholder="Tap the mic below, or type your notes here…" aria-label="Your notes"></textarea>
+        <button class="btn block" id="workGo"><svg class="i"><use href="#i-star"/></svg><span class="bi" data-hi="सुधारें">Polish it</span></button>
+      </div>
+      <div class="card fade" id="workOut" hidden>
+        <div class="row between"><h2 id="workOutTitle">Ready to send</h2><span class="tag" id="workSource"></span></div>
+        <div class="skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="workWait"></div>
+        <textarea class="field output" id="workResult" aria-label="Polished text, editable"></textarea>
+        <div class="actions">
+          <button class="btn soft" id="copy"><svg class="i"><use href="#i-copy"/></svg><span class="bi" data-hi="कॉपी">Copy</span></button>
+          <button class="btn wa" id="wa"><svg class="i"><use href="#i-share"/></svg><span class="bi" data-hi="व्हाट्सऐप">WhatsApp</span></button>
+          <button class="btn soft" id="readOut"><svg class="i"><use href="#i-speaker"/></svg><span class="bi" data-hi="सुनें">Read aloud</span></button>
+          <button class="btn ghost" id="workNew"><svg class="i"><use href="#i-plus"/></svg><span class="bi" data-hi="नया">New</span></button>
+        </div>
+      </div>
+      <div class="card" id="recentCard" hidden><h2>Recent</h2><div class="list" id="recent"></div></div>
+    </div>
+
+    <!-- Shared voice dock -->
+    <div class="dock">
+      <div class="live" id="live" hidden aria-live="polite"></div>
+      <div class="typerow" id="typeRow" hidden>
+        <textarea id="talkText" rows="1" placeholder="Type how you feel…" aria-label="Message"></textarea>
+        <button class="send" id="talkSend" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button>
+      </div>
+      <div class="microw">
+        <button class="side" id="kbd" aria-label="Type instead" aria-pressed="false"><svg class="i"><use href="#i-kbd"/></svg></button>
+        <button class="mic" id="mic" aria-label="Speak"><span class="ring"></span><span class="ring"></span><svg class="i"><use href="#i-mic"/></svg></button>
+        <button class="side" data-breathe="60" id="sideBreathe" aria-label="Breathe for one minute"><svg class="i"><use href="#i-wind"/></svg></button>
+      </div>
+      <p class="miclabel" id="micLabel">Tap to talk</p>
+    </div>
+  </section>
+
+  <!-- MOOD -->
+  <section class="screen" data-screen="mood" hidden>
+    <header class="top"><div><h1>Mood</h1><p class="sub">Small check-ins, a clearer week</p></div></header>
+    <div class="card">
+      <h2>How are you feeling right now?</h2>
+      <div class="moods" id="moodToday"></div>
+    </div>
+    <div class="stats">
+      <div><span>Streak</span><b id="streak">0 days</b></div>
+      <div><span>Today</span><b id="todayMood">Not yet</b></div>
+      <div><span>Talks</span><b id="sessCount">0</b></div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2>This week</h2><span class="tag" id="sampleTag" hidden>Sample data</span></div>
+      <svg class="chart" id="chart" viewBox="0 0 320 170" role="img" aria-label="Mood by day, last 7 days"></svg>
+    </div>
+    <div class="insight" id="insight"><span class="ic"><svg class="i"><use href="#i-bulb"/></svg></span><p id="insightText"></p></div>
+    <div class="card" id="sleepCard">
+      <h2>Sleep</h2>
+      <p class="muted small" id="sleepQ">How many hours did you sleep last night?</p>
+      <div class="sleepbtns" data-sleep-row></div>
+      <div class="sleepweek" id="sleepWeek"></div>
+      <p class="muted small" id="sleepInsight"></p>
+    </div>
+    <div class="card" id="weekCard">
+      <div class="row between"><h2>Your school week</h2><button class="btn soft small" id="editTT" hidden><span class="bi" data-hi="बदलें">Edit</span></button></div>
+      <div id="weekBody"></div>
+    </div>
+    <div class="card reflect" id="reflectCard"></div>
+    <div class="card"><h2>Past conversations</h2><div class="list" id="sessions"></div></div>
+  </section>
+
+  <!-- TOGETHER -->
+  <section class="screen" data-screen="together" hidden>
+    <header class="top"><div><h1>Together</h1><p class="sub">Teachers like you, anonymously</p></div></header>
+    <div class="card rules">
+      <p><b>A kind, anonymous staffroom.</b> Share what's heavy or what helped. Nobody sees your name.</p>
+      <ul><li>No names of students, colleagues or schools</li><li>No phone numbers, emails or links</li><li>Kind words only. Posts that 3 people report are hidden.</li></ul>
+    </div>
+    <div class="card" id="composer"></div>
+    <div id="wallList" class="wall" aria-live="polite"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="screen" data-screen="about" hidden>
+    <header class="top"><div><h1>About</h1><p class="sub">Free Period, for teachers</p></div>
+      <button class="iconbtn" data-open="settings" aria-label="Settings"><svg class="i"><use href="#i-gear"/></svg></button></header>
+    <div class="card hero">
+      <img src="/static/icon.svg" alt="" width="56" height="56">
+      <h2>A free period, any time</h2>
+      <p>A calm, voice-first space to talk through a hard school day in Hindi or English, and a helper that turns rough voice notes into polished paperwork.</p>
+    </div>
+    <div class="card" id="accountCard"></div>
+    <div class="card">
+      <h2>How it works</h2>
+      <div class="points">
+        <div><span class="ic"><svg class="i"><use href="#i-leaf"/></svg></span><span><b>Reset</b> Talk it out. You get a gentle question, one practical step, and a breathing break.</span></div>
+        <div><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span><span><b>Work</b> Dictate notes for a remark, parent message, lesson plan, homework, leave or PTM invite.</span></div>
+        <div><span class="ic"><svg class="i"><use href="#i-smile"/></svg></span><span><b>Mood</b> One tap after each break. Your week and one insight appear over time.</span></div>
+      </div>
+      <p class="muted small" id="aiName"></p>
+    </div>
+    <div class="card">
+      <h2>Your privacy</h2>
+      <div class="points"><div><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><span>Only you can see your journal, moods and timetable. Never your school or principal. No account is needed; create one to keep your journal across phones. Delete everything any time in Settings.</span></div></div>
+    </div>
+    <div class="card help">
+      <h2>If things feel too heavy</h2>
+      <p>Free Period is not a counsellor. Tele MANAS is India's free, confidential mental health helpline, open 24×7 in your language.</p>
+      <a class="btn call" href="tel:14416"><svg class="i"><use href="#i-phone"/></svg><span class="bi" data-hi="टेली मानस को कॉल करें">Call Tele MANAS 14416</span></a>
+    </div>
+    <button class="btn soft block" data-open="settings"><svg class="i"><use href="#i-gear"/></svg><span class="bi" data-hi="सेटिंग्स">Settings</span></button>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Main">
+  <div class="in">
+    <button data-go="home" aria-current="page"><svg class="i"><use href="#i-home"/></svg><span class="bi" data-hi="होम">Home</span></button>
+    <button data-go="mood"><svg class="i"><use href="#i-smile"/></svg><span class="bi" data-hi="मूड">Mood</span></button>
+    <button data-go="together"><svg class="i"><use href="#i-users"/></svg><span class="bi" data-hi="साथ">Together</span></button>
+    <button data-go="about"><svg class="i"><use href="#i-info"/></svg><span class="bi" data-hi="जानकारी">About</span></button>
+  </div>
+</nav>
+
+<!-- BREATHING -->
+<div id="breathe" hidden role="dialog" aria-label="Guided breathing">
+  <p class="btotal" id="count"></p>
+  <div class="bstage">
+    <div class="bcircle" id="orb"></div>
+    <div class="btext"><span id="phase">Get comfortable</span><b id="pcount"></b></div>
+  </div>
+  <p class="small bnote">In for 4 seconds, out for 6. About six breaths a minute, the pace used in stress studies.</p>
+  <button class="btn white" id="stopBreath"><span class="bi" data-hi="समाप्त">Finish</span></button>
+</div>
+
+<!-- GUIDED RESET -->
+<div id="guide" hidden role="dialog" aria-label="Guided reset">
+  <p class="btotal" id="gTitle"></p>
+  <div class="gsteps" id="gDots" aria-hidden="true"></div>
+  <div class="gcard"><p class="gtext" id="gText" aria-live="polite"></p><b class="gcount" id="gCount"></b></div>
+  <div class="row nowrap" style="justify-content:center">
+    <button class="btn white" id="gNext"><span class="bi" data-hi="आगे">Next</span></button>
+    <button class="btn ghost" id="gStop" style="color:#e8f3f0"><span class="bi" data-hi="समाप्त">Finish</span></button>
+  </div>
+</div>
+
+<!-- CRISIS -->
+<div id="crisis" hidden role="alertdialog" aria-labelledby="crisisTitle">
+  <svg class="i" style="width:44px;height:44px;color:#a9c9a4"><use href="#i-leaf"/></svg>
+  <h2 id="crisisTitle">You don't have to go through this alone</h2>
+  <p>It sounds like you are carrying something very heavy. Please talk to someone right now. Tele MANAS is free, confidential and available 24×7, in your language.</p>
+  <p lang="hi">आप अकेले नहीं हैं। कृपया अभी किसी से बात करें। टेली मानस मुफ़्त, गोपनीय और 24×7 उपलब्ध है।</p>
+  <a class="btn call" href="tel:14416"><svg class="i"><use href="#i-phone"/></svg><span class="bi" data-hi="टेली मानस को कॉल करें">Call Tele MANAS 14416</span></a>
+  <p class="small">or 1-800-891-4416 · In an emergency, call 112</p>
+  <button class="btn ghost" id="closeCrisis"><span class="bi" data-hi="वापस जाएं">Go back</span></button>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboard" hidden>
+  <div class="in" id="obStep"></div>
+</div>
+
+<div id="sheetRoot"></div>
+<script src="/static/app.js?v=13"></script>
+</body>
+</html>

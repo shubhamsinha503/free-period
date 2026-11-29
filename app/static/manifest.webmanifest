@@ -1,0 +1,10 @@
+{
+  "name": "Free Period",
+  "short_name": "Free Period",
+  "description": "A calm, voice-first companion and paperwork helper for Indian school teachers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f8f7",
+  "theme_color": "#2b6e8f",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

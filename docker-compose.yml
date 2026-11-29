@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # All optional. With none set, the app runs its built-in guide (demo mode).
+      # Priority: Anthropic, then OpenAI, then a local Ollama model. OpenAI also enables the natural AI voice.
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OLLAMA_URL=${OLLAMA_URL:-}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2:3b}
+    volumes:
+      - mood-data:/data
+
+  # Free local AI, no key needed: docker compose --profile local-ai up --build
+  # First start downloads the model (about 2 GB).
+  ollama:
+    profiles: ["local-ai"]
+    image: ollama/ollama
+    entrypoint: ["/bin/sh", "-c", "ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull ${OLLAMA_MODEL:-llama3.2:3b} && ollama run ${OLLAMA_MODEL:-llama3.2:3b} hi >/dev/null; wait"]
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  mood-data:
+  ollama-models:
